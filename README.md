@@ -13,3 +13,8 @@
 ## 部署
 
 Vercel 匯入這個 repo 即可（Framework Preset 選 Other，不用 build 指令），推到 `main` 就會自動更新。
+
+## Vercel 上的檔案（`vercel/` 資料夾是備份）
+
+- 殼 `index.html`：從 jsDelivr 讀這個 repo 某個 commit 的 `index.html`。
+- `api/vision.js`：AI 照片辨識，伺服器端呼叫 Gemini。金鑰放在 Vercel 環境變數 `GEMINI_API_KEY`，不在程式碼裡。

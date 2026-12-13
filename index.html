@@ -335,7 +335,7 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
     <div class="freeCntRow"><p id="freeCount" style="font-size:13px;margin:0"></p><button class="freeClr" id="btnFreeClear" hidden>🗑️ 清除全部</button></div>
     <label class="upl btnLike freealb" id="freeAlb">🖼️ 從相簿選（可一次選多張）<input type="file" accept="image/*" multiple id="freeInput"></label>
   </div>
-  <div class="note" id="freeNoAi" hidden>AI 辨識要在 Claude 裡開啟這個頁面才能用（第一次會詢問是否允許，會使用你自己的 Claude 用量）。也可以改用首頁的「拍照掃描六面」。</div>
+  <div class="note" id="freeNoAi" hidden>AI 辨識現在無法使用（要在 Claude 裡開啟這個頁面，或在公開網站上使用）。也可以改用首頁的「拍照掃描六面」。</div>
   <div class="row"><button class="primary" id="btnFreeGo" disabled>🤖 開始 AI 辨識</button><button id="btnFreeStop" hidden style="flex:.5">停止</button></div>
   <div class="msg" id="freeStatus" role="status"></div>
   <div class="fgrid" id="freeResult"></div>
@@ -6012,6 +6012,33 @@ if (typeof module !== 'undefined') module.exports = Methods;
   var freePhotos = [], freeCtl = null, sampleFn = null, freeHold = null;
   var AI_MAP = { W: 'U', Y: 'D', R: 'R', O: 'L', G: 'F', B: 'B' };
   if (window.claude && window.claude.use) window.claude.use('sample').then(function (f) { sampleFn = f; renderFree(); }).catch(function () { });
+  // 公開網站（Vercel）：沒有 Claude 時改用網站的 /api/vision（伺服器端呼叫 Gemini，金鑰只放在 Vercel 環境變數）
+  function shrinkImg(file) {
+    return new Promise(function (ok, bad) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        ok({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] });
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); bad({ code: 'image_rejected' }); };
+      im.src = url;
+    });
+  }
+  var geminiSample = {
+    limits: function () { return Promise.resolve({ images: { maxCount: 6 } }); },
+    json: async function (prompt, o) {
+      var imgs = await Promise.all(o.images.map(shrinkImg));
+      var r = await fetch('/api/vision', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: N, images: imgs }), signal: o.signal });
+      var j = await r.json().catch(function () { return null; });
+      if (!r.ok || !j) throw { code: (j && j.code) || 'failed' };
+      return j.result;
+    }
+  };
+  if (!(window.claude && window.claude.use) && /^https?:$/.test(location.protocol)) {
+    fetch('/api/vision').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.ok && !sampleFn) { sampleFn = geminiSample; renderFree(); } }).catch(function () { });
+  }
   function openFree() { show('free'); renderFree(); }
   function renderFree() {
     if (!$('free')) return;
@@ -6134,7 +6161,8 @@ if (typeof module !== 'undefined') module.exports = Methods;
         $('freeResult').parentNode.insertBefore(fix, $('freeResult').nextSibling);
       }
     } catch (e) {
-      var msg = { cancelled: '已停止。', not_granted: '沒有允許使用 Claude，無法用 AI 辨識。', images_unavailable: '這個檢視無法傳送照片給 AI。', rate_limited: '使用次數太頻繁，請稍後再試。', bad_reply: 'AI 回覆的格式不對，請再試一次。', invalid_json: 'AI 回覆的格式不對，請再試一次。', image_rejected: '有照片無法讀取，請換一張（JPG／PNG）。', session_expired: '請重新登入 Claude。' }[e && e.code] || 'AI 辨識失敗，請稍後再試。';
+      if (freeCtl && freeCtl.signal.aborted && !(e && e.code)) e = { code: 'cancelled' };
+      var msg = { quota: '今天的 AI 額度用完了，請明天再試，或改用「拍照掃描六面」。', busy: 'AI 服務忙碌中，請過一會兒再試。', too_large: '照片太大，請重拍或換一張。', cancelled: '已停止。', not_granted: '沒有允許使用 Claude，無法用 AI 辨識。', images_unavailable: '這個檢視無法傳送照片給 AI。', rate_limited: '使用次數太頻繁，請稍後再試。', bad_reply: 'AI 回覆的格式不對，請再試一次。', invalid_json: 'AI 回覆的格式不對，請再試一次。', image_rejected: '有照片無法讀取，請換一張（JPG／PNG）。', session_expired: '請重新登入 Claude。' }[e && e.code] || 'AI 辨識失敗，請稍後再試。';
       if (freeCleared) freeStatus('已清除，從第 1 張重新拍。'); else freeStatus(msg, true);
     } finally {
       freeCleared = false;
