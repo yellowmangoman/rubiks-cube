@@ -356,7 +356,7 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
     <div class="phist" id="playHist"></div>
     <div class="ptools"><button id="btnPlayUndo">↶ 上一步</button><button id="btnPlayRestart">⟲ 回到開始</button><button id="btnPlaySolve">🧩 教我解</button></div>
     <div id="playSave" hidden style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:4px"><input id="playSaveName" maxlength="20" placeholder="花樣名稱（例如：我的花樣）" style="padding:10px;border-radius:10px;border:1px solid #cfd5df;font-size:15px"><button id="btnPlaySave">存成自訂花樣</button></div>
-    <div style="font-size:13px;color:var(--mut);margin-top:8px">按按鈕轉動：字母是轉哪一面（R 右、L 左、U 上、D 下、F 前、B 後），不加符號＝從那一面看順時針，' ＝逆時針。拖曳方塊可以換角度看，不會轉動方塊。</div>
+    <div style="font-size:13px;color:var(--mut);margin-top:8px">按按鈕轉動：字母是轉哪一面（R 右、L 左、U 上、D 下、F 前、B 後），不加符號＝從那一面看順時針，' ＝逆時針。<b>在方塊上用手指滑動</b>，就會轉你滑過的那一層；在方塊外面拖曳是換角度看。</div>
   </div>
 </section>
 
@@ -6554,9 +6554,22 @@ if (typeof module !== 'undefined') module.exports = Methods;
   function bindDrag(host) {
     if (host.dataset.drag) return; host.dataset.drag = '1';
     var drag = null;
-    host.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, rx: rootRot.x, ry: rootRot.y }; host.setPointerCapture(e.pointerId); });
+    host.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      // 自己玩的畫面：按在方塊上＝滑動轉那一層；按在方塊外面＝換角度看
+      var hit = host.id === 'playStage' ? stickerAt(e, host) : -1;
+      drag = { x: e.clientX, y: e.clientY, rx: rootRot.x, ry: rootRot.y, swipe: hit };
+      host.setPointerCapture(e.pointerId);
+    });
     host.addEventListener('pointermove', function (e) {
       if (!drag || !three) return;
+      if (drag.swipe >= 0) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (dx * dx + dy * dy < 14 * 14) return;
+        var m = swipeMove(drag.swipe, dx, dy, host); drag = null;
+        if (m) playMove(m);
+        return;
+      }
       rootRot.y = drag.ry + (e.clientX - drag.x) * 0.01;
       rootRot.x = Math.max(-1.3, Math.min(1.3, drag.rx + (e.clientY - drag.y) * 0.01));
       three.root.rotation.set(rootRot.x, rootRot.y, 0);
@@ -6564,6 +6577,49 @@ if (typeof module !== 'undefined') module.exports = Methods;
     var end = function () { drag = null; };
     host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
     if (window.ResizeObserver) new ResizeObserver(function () { if (host === host3D) resize3D(); }).observe(host);
+  }
+  // 手指點到哪一格貼紙（回傳貼紙編號，沒點到方塊回傳 -1）
+  function stickerAt(e, host) {
+    if (!three || !camera) return -1;
+    var T = window.THREE, r = host.getBoundingClientRect(), cv = renderer.domElement.getBoundingClientRect();
+    var v = new T.Vector2(((e.clientX - cv.left) / cv.width) * 2 - 1, -((e.clientY - cv.top) / cv.height) * 2 + 1);
+    var rc = new T.Raycaster(); rc.setFromCamera(v, camera);
+    var hits = rc.intersectObjects(three.stickers, false);
+    return hits.length ? three.stickers.indexOf(hits[0].object) : -1;
+  }
+  // 依滑動方向算出要轉哪一層：在法向量 n 的面上往 t 方向推 → 繞 n×t 轉 90°
+  function swipeMove(idx, dx, dy, host) {
+    var T = window.THREE, e = E(), s = e.stickers[idx], n = s.n, cv = renderer.domElement.getBoundingClientRect();
+    var toScreen = function (v) { var w = three.root.localToWorld(v.clone()).project(camera); return [w.x * cv.width / 2, -w.y * cv.height / 2]; };
+    var base = new T.Vector3(s.p[0] / 2 + n[0] * 0.5, s.p[1] / 2 + n[1] * 0.5, s.p[2] / 2 + n[2] * 0.5), b0 = toScreen(base);
+    var best = null, len = Math.sqrt(dx * dx + dy * dy);
+    [0, 1, 2].forEach(function (k) {
+      if (n[k]) return;
+      [1, -1].forEach(function (sg) {
+        var t = [0, 0, 0]; t[k] = sg;
+        var b1 = toScreen(base.clone().add(new T.Vector3(t[0], t[1], t[2]))), sx = b1[0] - b0[0], sy = b1[1] - b0[1], sl = Math.sqrt(sx * sx + sy * sy) || 1;
+        var score = (sx * dx + sy * dy) / (sl * len);
+        if (!best || score > best.score) best = { score: score, t: t };
+      });
+    });
+    if (!best || best.score < 0.5) return null;
+    var t = best.t, r = [n[1] * t[2] - n[2] * t[1], n[2] * t[0] - n[0] * t[2], n[0] * t[1] - n[1] * t[0]];
+    var ax = r[0] ? 0 : r[1] ? 1 : 2, dir = r[ax] > 0 ? 1 : -1, c = s.p[ax];
+    if (!three.swipeMap || three.swipeMap.N !== N) {
+      var map = {}, half = Math.floor(N / 2);
+      ['U', 'R', 'F', 'D', 'L', 'B'].forEach(function (f) {
+        for (var L = 1; L <= (N > 3 ? half + (N % 2) : N - 1); L++) ['', "'"].forEach(function (sf) {
+          var tok = (L > 1 ? L : '') + f + sf, p;
+          try { p = e.parse(tok); } catch (err) { return; }
+          if (!p || p.coords.length !== 1) return;
+          var q = ((p.dir * p.amt) % 4 + 4) % 4; if (q !== 1 && q !== 3) return; // 只要轉 90° 的
+          var key = p.axis + '|' + p.coords[0] + '|' + (q === 1 ? 1 : -1);
+          if (!map[key]) map[key] = tok;
+        });
+      });
+      three.swipeMap = { N: N, map: map };
+    }
+    return three.swipeMap.map[ax + '|' + c + '|' + dir] || null;
   }
   // 把 3D 畫面放到指定的容器（同一個 renderer 共用）
   function use3DHost(id) {
@@ -6843,7 +6899,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   })();
   document.querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function () { lesson.auto = false; show('home'); }; });
   setSize(N);
-  window.__test = { practice: function (i) { openLessonPage(i); practiceLesson(i); }, setTrack: function (id) { setTrack(id); }, courseList: function () { return courseList().map(function (l) { return l.id; }); }, courseDone: function () { return courseDone; }, freeGrids: function (grids) { var sols = Resolver.resolve(grids, N, freeCheck); return sols.length ? sols[0].state.join('') : null; }, setCustom: function (s) { cState = s.split(''); renderCustom(); }, customs: function () { return customs; }, setEdit: function (s) { editState = s.split(''); renderNet(); checkEdit(); }, edit: function () { return editState.join(''); }, setSamples: function (s) { samples = s; }, classifyOdd: classifyOdd, classify4: classify4, lesson: lesson, three: function () { return three; }, N: function () { return N; }, quiz: function () { return quiz; }, fmKnown: function () { return fmKnown; }, fmAlsoWorks: fmAlsoWorks, fmIds: fmIds, fmMakeQ: fmMakeQ, openLessonPage: openLessonPage, openFormulas: function (m) { fmMethod = m; openFormulas(); }, play: function () { return play; } };
+  window.__test = { practice: function (i) { openLessonPage(i); practiceLesson(i); }, setTrack: function (id) { setTrack(id); }, courseList: function () { return courseList().map(function (l) { return l.id; }); }, courseDone: function () { return courseDone; }, freeGrids: function (grids) { var sols = Resolver.resolve(grids, N, freeCheck); return sols.length ? sols[0].state.join('') : null; }, setCustom: function (s) { cState = s.split(''); renderCustom(); }, customs: function () { return customs; }, setEdit: function (s) { editState = s.split(''); renderNet(); checkEdit(); }, edit: function () { return editState.join(''); }, setSamples: function (s) { samples = s; }, classifyOdd: classifyOdd, classify4: classify4, lesson: lesson, three: function () { return three; }, N: function () { return N; }, quiz: function () { return quiz; }, fmKnown: function () { return fmKnown; }, fmAlsoWorks: fmAlsoWorks, fmIds: fmIds, fmMakeQ: fmMakeQ, openLessonPage: openLessonPage, openFormulas: function (m) { fmMethod = m; openFormulas(); }, play: function () { return play; }, stickerAt: function (x, y) { return stickerAt({ clientX: x, clientY: y }, $('playStage')); }, swipeMove: function (i, dx, dy) { return swipeMove(i, dx, dy, $('playStage')); } };
 })();
 </script>
 </body>
