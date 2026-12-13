@@ -168,6 +168,7 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
 .lrow.done .lnum{background:#dcf2e3;color:#13693a}
 .ltxt{flex:1;min-width:0}.ltxt b{display:block;font-size:16px}.ltxt small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .larr{color:var(--mut);font-size:22px}
+.notlink{width:100%;margin:0 0 14px;border:1.5px solid var(--line)}.notlink .ltxt b{color:var(--acc)}.notlink .larr{color:var(--acc)}
 .cprog{font-size:13px;color:var(--mut)}
 .lpics{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .befaft{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0 4px}.befaft figure{margin:0;text-align:center}.befaft figcaption{font-size:12px;color:var(--mut);margin-top:2px}.befaft svg{max-width:100%;height:auto}.baarr{font-size:24px;color:var(--acc);font-weight:800;padding:0 2px}.bacap{font-size:12px;color:var(--mut);text-align:center;margin:0 0 4px}
@@ -182,21 +183,24 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:13px;color:var(--mut);margin:-6px 0 10px}.crumbs button{background:none;padding:4px 0;border-radius:0;color:var(--acc);font-weight:600;font-size:13px}.crumbs i{font-style:normal}.crumbs span{color:var(--ink);font-weight:600}
 .courseNav{display:grid;gap:8px;margin-bottom:12px}.courseNav .primary{padding:14px;font-size:17px}
 /* 教學 */
-#stage{width:100%;height:min(44vh,400px);position:sticky!important;top:6px;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 10px -6px rgba(20,30,50,.18);touch-action:none;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#fff,#e8ebf0);position:relative}
+#stage{width:100%;height:min(54vh,480px);position:sticky!important;top:6px;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 10px -6px rgba(20,30,50,.18);touch-action:none;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#fff,#e8ebf0);position:relative}
 #stage{overflow:hidden;isolation:isolate}
-#playStage{width:100%;height:min(46vh,420px);position:sticky;top:6px;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 10px -6px rgba(20,30,50,.18);touch-action:none;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#fff,#e8ebf0);overflow:hidden;isolation:isolate;margin-bottom:10px}
+#playStage{width:100%;height:min(56vh,500px);position:sticky;top:6px;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 10px -6px rgba(20,30,50,.18);touch-action:none;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#fff,#e8ebf0);overflow:hidden;isolation:isolate;margin-bottom:10px}
 .pstart{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.pstart button{padding:10px 4px;font-size:14px}
 .pstat{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin:0 2px 8px}.pstat b{color:var(--ink,#1c2230);font-size:16px}
 .pdone{background:#e8f7ee;border:1px solid #9bd8b2;color:#17663a;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-weight:700;text-align:center}
 .ppad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}.ppad button{padding:12px 0;font-size:17px;font-weight:700;font-family:ui-monospace,Menlo,monospace}
 .ppad.rot button{font-size:15px;padding:9px 0;background:#eef1f6}
+.parr{position:absolute;width:32px;height:32px;padding:0;font-size:13px;border-radius:50%;background:rgba(255,255,255,.72);box-shadow:0 1px 2px rgba(20,30,50,.12);color:#8a94a6}.parr[data-pv=U]{top:3px;left:50%;margin-left:-16px}.parr[data-pv=D]{bottom:3px;left:50%;margin-left:-16px}.parr[data-pv=L]{left:3px;top:50%;margin-top:-16px}.parr[data-pv=R]{right:3px;top:50%;margin-top:-16px}.parr:active{transform:scale(.92)}
+.parr{font-size:0}.parr::before{content:"";display:block;width:20px;height:20px;margin:auto;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4V14a4.5 4.5 0 0 0 9 0V11'/%3E%3Cpath d='M4 8L8 4L12 8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4V14a4.5 4.5 0 0 0 9 0V11'/%3E%3Cpath d='M4 8L8 4L12 8'/%3E%3C/svg%3E") center/contain no-repeat}.parr[data-pv=R]::before{transform:rotate(90deg)}.parr[data-pv=D]::before{transform:scaleY(-1)}.parr[data-pv=L]::before{transform:scaleX(-1) rotate(90deg)}
 .plabel{font-size:12px;color:var(--mut);margin:4px 2px}
 .player .seg{margin-bottom:8px}.player .seg button{font-size:14px;padding:8px 4px}
 .phist{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mut);word-break:break-all;min-height:18px;margin:6px 2px}
 .ptools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.ptools button{padding:10px 4px;font-size:14px}
 .plist{display:grid;gap:6px;max-height:300px;overflow:auto;margin-bottom:10px}.plist button{text-align:left;padding:10px 12px;font-size:14px}.plist small{display:block;color:var(--mut);font-size:12px}
+#holdLabel{position:static;max-width:none;background:none;padding:0;border-radius:0;font-size:13px;margin:0 2px 6px}#holdLabel:empty{display:none}
 #stage canvas{display:block;border-radius:var(--r);width:100%!important;height:100%!important}
-.hold{position:absolute;left:10px;top:10px;font-size:12px;background:rgba(255,255,255,.9);border-radius:8px;padding:4px 8px;color:var(--mut);pointer-events:none}
+.hold{position:absolute;left:10px;top:10px;max-width:calc(50% - 30px);line-height:1.4;font-size:12px;background:rgba(255,255,255,.9);border-radius:8px;padding:4px 8px;color:var(--mut);pointer-events:none}
 .viewBtn{position:absolute;right:10px;top:10px;padding:6px 10px;font-size:12px;background:rgba(255,255,255,.9)}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0 10px}
 .bar div{height:100%;background:var(--good);width:0;transition:width .3s}
@@ -205,7 +209,10 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
 #stepNo{font-size:13px;color:var(--mut)}
 #moveBig{font-size:40px;word-break:break-all;font-weight:800;line-height:1.1;letter-spacing:1px}
 #moveDesc{font-size:17px;font-weight:600;margin-top:2px}
-#moveIcon{flex:none}
+#moveIcon{display:none}
+.stepCard .txt{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+#stepNo,#moveNote{grid-column:1/-1}
+#moveDesc{margin-top:0;line-height:1.35}
 .ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin:12px 0}
 .ctrl button{padding:16px 8px;font-size:17px}
 .moves{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
@@ -293,7 +300,7 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
   <h2 id="courseTitle">新手教學</h2>
   <p>先選尺寸和流派。每一課先看說明，再用 3D 練一題隨機的情況，手上的方塊跟著轉。</p>
   <div class="seg" role="group" aria-label="方塊尺寸"><button data-size="2">2×2</button><button data-size="3">3×3</button><button data-size="4">4×4</button><button data-size="5">5×5</button></div>
-  <button class="big" id="btnNotation"><span class="ic">🔤</span><span>轉動記號說明<small>R、U、F、R'、U2… 每個字母怎麼轉</small></span></button>
+  <button class="lrow notlink" id="btnNotation"><span class="ltxt"><b>轉動記號說明</b><small>R、U、F、R'、U2… 每個字母怎麼轉</small></span><span class="larr">›</span></button>
   <div class="seg fmtabs" id="trackTabs" role="group" aria-label="流派"></div>
   <div class="card trackcard" id="trackInfo"></div>
   <div class="cprog"><span id="courseProg"></span><div class="bar" style="margin:6px 0 12px"><div id="courseBar"></div></div></div>
@@ -322,7 +329,7 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
   <div id="qzBody"></div>
 </section>
 <section class="screen" id="lessonPage">
-  <div class="top"><button class="link" id="btnLessonBack">← 課程列表</button></div>
+  <div class="top"><button class="link" id="btnLessonBack">← 返回</button></div>
   <nav class="crumbs" id="lpCrumbs" aria-label="目前位置"></nav>
   <div style="font-size:13px;color:var(--mut)" id="lpStep"></div>
   <h2 id="lpTitle" style="margin-bottom:10px"></h2>
@@ -345,7 +352,7 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
     <button id="btnPlayScr">🎲 隨機打亂</button><button id="btnPlayPat">✨ 選花樣</button><button id="btnPlaySolved">⬜ 六面完整</button>
   </div>
   <div class="plist" id="playPatList" hidden></div>
-  <div id="playStage"><button class="viewBtn" id="btnPlayView">回到正面視角</button></div>
+  <div id="playStage"><div id="playViews" role="group" aria-label="轉動視角"><button class="parr" data-pv="U" aria-label="往上轉 90 度">▲</button><button class="parr" data-pv="D" aria-label="往下轉 90 度">▼</button><button class="parr" data-pv="L" aria-label="往左轉 90 度">◀</button><button class="parr" data-pv="R" aria-label="往右轉 90 度">▶</button></div><button class="viewBtn" id="btnPlayView">回到正面視角</button></div>
   <div class="pdone" id="playDone" hidden></div>
   <div class="pstat"><span id="playFrom"></span><span><b id="playCount">0</b> 步 · <b id="playTime">0:00</b></span></div>
   <div class="card player">
@@ -483,10 +490,11 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
 
 <!-- 教學 -->
 <section class="screen" id="solve">
-  <div class="top"><button class="link" data-home>← 首頁</button><button class="link" id="btnFmBack" hidden>← 公式表</button><span class="toprt"><button class="link" id="btnNotSolve">🔤 記號</button><button class="link" id="btnEditAgain">修改顏色</button></span></div>
+  <div class="top"><button class="link" id="btnFmBack">← 返回</button><span class="toprt"><button class="link" id="btnNotSolve">🔤 記號</button><button class="link" id="btnEditAgain">修改顏色</button></span></div>
   <nav class="crumbs" id="solveCrumbs" aria-label="目前位置" hidden></nav>
+  <div class="hold" id="holdLabel"></div>
   <div id="stage">
-    <div class="hold" id="holdLabel"></div>
+    <div id="stageViews" role="group" aria-label="轉動視角"><button class="parr" data-pv="U" aria-label="往上轉 90 度">▲</button><button class="parr" data-pv="D" aria-label="往下轉 90 度">▼</button><button class="parr" data-pv="L" aria-label="往左轉 90 度">◀</button><button class="parr" data-pv="R" aria-label="往右轉 90 度">▶</button></div>
     <button class="viewBtn" id="btnView">回到正面視角</button>
   </div>
   <div class="bar"><div id="progress"></div></div>
@@ -663,17 +671,32 @@ var COURSE = (function () {
         "把中間層的 4 個邊塊（沒有白色也沒有黃色的：綠紅、綠橘、藍紅、藍橘）放好。完成後，下面兩層就全部對了。",
         "# 先翻過來",
         "整顆方塊<b>翻過來：白色朝下、黃色朝上</b>，綠色仍然朝你（練習裡的 z2）。之後所有步驟都這樣拿。",
-        "# 怎麼做",
-        "1. 在<b>頂層</b>找一個<b>沒有黃色</b>的邊塊。",
-        "2. <b>轉 U</b>，讓這個邊塊<b>前面的顏色</b>和<b>前面的中心</b>一樣，像一個倒 T 字。",
-        "3. 看這個邊塊<b>上面的顏色</b>：",
+        "# 先看懂：要找哪種邊塊",
+        "- 頂層裡<b>沒有黃色</b>的邊塊，就是要放進中間層的。有黃色的邊塊屬於頂層，這一步先不用管。",
+        "- 每個邊塊有兩格顏色：<b>側面</b>那格用來對中心，<b>上面</b>那格用來決定往右還是往左放。",
+        "# 怎麼做（每次放一個）",
+        "1. 在頂層找一個<b>沒有黃色</b>的邊塊。",
+        "2. 看它<b>側面</b>的顏色，<b>轉 U</b> 讓它停在同色中心的那一面：側面顏色和中心連成一直線，像一個<b>倒 T 字</b>。",
+        "3. 倒 T 字不在前面的話，<b>轉整顆方塊</b>把那一面轉到前面：",
+        "- 在右邊 → <b>y</b>（整顆向左轉 90°）",
+        "- 在後面 → <b>y2</b>（整顆轉半圈）",
+        "- 在左邊 → <b>y'</b>（整顆向右轉 90°）",
+        "4. 看邊塊<b>上面</b>的顏色：",
         "- 和<b>右邊中心</b>一樣 → 做<b>右放</b>：U R U' R' U' F' U F",
         "- 和<b>左邊中心</b>一樣 → 做<b>左放</b>：U' L' U L U F U' F'",
-        "4. 重複，直到 4 個中間層邊塊都放好。",
-        "! 邊塊要放的位置在後面時，先<b>轉整顆方塊（y）</b>讓它到前面，所以永遠只需要右放、左放這兩個公式。",
-        "# 常見狀況",
-        "- <b>頂層的邊塊全部都有黃色</b>：表示要的邊塊卡在中間層（位置錯或方向反）。把它轉到右前，隨便放一個黃色邊塊進去（做一次右放），它就會被換到頂層，再照步驟處理。",
-        "- <b>邊塊放進去但顏色反了</b>：同上，先把它換出來再重放。"],
+        "5. 重複，直到 4 個中間層邊塊都放好。",
+        "# 各種情況怎麼轉",
+        "- <b>情況 1：倒 T 字在前面，上面顏色＝右邊中心</b> → 直接做右放。",
+        "- <b>情況 2：倒 T 字在前面，上面顏色＝左邊中心</b> → 直接做左放。",
+        "- <b>情況 3：倒 T 字在右邊、後面或左邊</b> → 先轉整顆方塊（y、y2、y'）把它轉到前面，再照情況 1 或 2 做。",
+        "- <b>情況 4：頂層有好幾個沒有黃色的邊塊</b> → 先做轉最少次就能對好的那個（App 也是這樣選），其他的下一輪再做。",
+        "- <b>情況 5：頂層的邊塊全部都有黃色，但中間層還沒好</b>（要的邊塊卡在中間層的錯的格子）→ 轉整顆方塊，把放錯的那一格轉到<b>右前</b>（在右後 → y、在左後 → y2、在左前 → y'），做一次<b>右放</b>。放進去的是黃色邊塊沒關係，原本放錯的邊塊會被換到頂層，再照情況 1～3 放好。",
+        "- <b>情況 6：邊塊在對的格子，但兩個顏色反了</b> → 和情況 5 一樣：把那一格轉到右前，做一次右放把它換出來，再重新放一次。",
+        "# 常見錯誤",
+        "- <b>用上面的顏色去對中心</b>：要用<b>側面</b>的顏色對中心；上面的顏色是用來決定往右還是往左。",
+        "- <b>右放、左放搞混</b>：右放開頭是 U（往左轉），左放開頭是 U'（往右轉），開頭轉的方向是「先讓邊塊離開要放的那一側」。",
+        "- <b>做公式做到一半換了拿法</b>：公式做完之前不要轉整顆方塊，白色要一直朝下。",
+        "! 練習裡 App 每一次都照上面的規則：先轉 U 對齊成倒 T 字 → 需要的話轉整顆方塊 → 做右放或左放；頂層沒有可用的邊塊時，會先把放錯的那格換出來。步驟說明會寫出是哪一種情況。"],
       practice: { type: 'stage', names: ['翻轉方塊', '第二層邊塊'] } },
     { id: '3-ycross', title: '第 4 步：黃色十字', sub: '點 → L 形 → 一字 → 十字',
       pic: { rot: 'z2', keep: function (s, N) { return type(s, N) === 'center' || below(s, N) || (s.face === 'U' && type(s, N) === 'edge'); } },
@@ -4134,6 +4157,46 @@ var Methods = (function () {
   function colorName(c) { return CN[c] || c; }
 
   // ===== 新手層先法 =====
+  // ---------- 新手法第二層：照課程的步驟（不用 BFS，每一步都是課程寫的情況） ----------
+  var MID_SLOTS = { FR: ['F', 'R'], FL: ['F', 'L'], BR: ['B', 'R'], BL: ['B', 'L'] };
+  var TOP_EDGE = { F: [7, 19], R: [5, 10], B: [1, 46], L: [3, 37] };   // [上面那格, 側面那格]
+  var SLOT_ST = { FR: [23, 12], FL: [21, 41], BR: [48, 14], BL: [50, 39] }; // 中間層邊塊的兩格
+  var Y_TO_FRONT = { F: '', R: 'y', B: 'y2', L: "y'" };                      // 把這一面轉到前面
+  var Y_SLOT_TO_FR = { FR: '', BR: 'y', BL: 'y2', FL: "y'" };                // 把這一格轉到右前
+  var RIGHT_INS = "U R U' R' U' F' U F", LEFT_INS = "U' L' U L U F U' F'";
+  function secondLayer(R) {
+    var slotOk = function (s, k) { var c = centersOf(s), st = SLOT_ST[k], f = MID_SLOTS[k]; return s[st[0]] === c[f[0]] && s[st[1]] === c[f[1]]; };
+    var allOk = function (s) { return Object.keys(SLOT_ST).every(function (k) { return slotOk(s, k); }); };
+    for (var guard = 0; guard < 12 && !allOk(R.st); guard++) {
+      var best = null;
+      // 情況 1、2：頂層有沒有黃色的邊塊 → 轉 U 對齊同色中心（倒 T 字），那一面轉到前面，看上面顏色右放或左放
+      for (var k = 0; k < 4; k++) {
+        var t = k ? E3.apply(R.st, U4[k]) : R.st, c = centersOf(t);
+        ['F', 'R', 'L', 'B'].forEach(function (X) {
+          var up = t[TOP_EDGE[X][0]], side = t[TOP_EDGE[X][1]];
+          if (up === c.U || side === c.U || side !== c[X]) return;
+          var cost = (k ? 1 : 0) + (X === 'F' ? 0 : 1);
+          if (!best || cost < best.cost) best = { k: k, X: X, cost: cost };
+        });
+      }
+      if (best) {
+        if (best.k) R.alg(U4[best.k], '轉 U：讓沒有黃色的邊塊和同色的中心對齊（像倒 T 字）', true);
+        var y = Y_TO_FRONT[best.X];
+        if (y) R.alg(y, YNOTE[y] + '：倒 T 字不在前面，把它轉到前面（情況 3）', true);
+        var c2 = centersOf(R.st), up2 = R.st[TOP_EDGE.F[0]];
+        if (up2 === c2.R) R.alg(RIGHT_INS, '右放（情況 1）：上面顏色和右邊中心一樣');
+        else R.alg(LEFT_INS, '左放（情況 2）：上面顏色和左邊中心一樣');
+        continue;
+      }
+      // 情況 3、4：頂層都是黃色邊塊，但中間層有放錯或翻反的 → 把那一格轉到右前，做一次右放把它換出來
+      var bad = ['FR', 'FL', 'BR', 'BL'].filter(function (k2) { return !slotOk(R.st, k2); })[0];
+      var y2 = Y_SLOT_TO_FR[bad];
+      if (y2) R.alg(y2, YNOTE[y2] + '：把放錯（或顏色反了）的那一格轉到右前（情況 5、6）', true);
+      R.alg(RIGHT_INS, '右放（情況 5、6）：把右前放錯的邊塊換到頂層（放進去的黃色邊塊沒關係）');
+    }
+    need(allOk(R.st), 'mid');
+  }
+
   // hooks（4×4 奇偶，照課程的時機）：hooks.oll(R) 在黃色十字前；hooks.pll(R) 在頂層角塊歸位前，回傳 true 表示要重新對齊頂層邊塊
   function lbl(st, hooks) {
     var R = new Recorder(st);
@@ -4147,15 +4210,8 @@ var Methods = (function () {
     R.stage('翻轉方塊', '整顆方塊翻過來：白色朝下、黃色朝上（綠色仍然朝你）。');
     R.alg('z2', '整顆翻面');
 
-    R.stage('第二層邊塊', '在頂層找沒有黃色的邊塊，轉到前面顏色對齊中心，再依上方顏色往右或往左放入。');
-    var right = conj("U R U' R' U' F' U F"), left = conj("U' L' U L U F U' F'");
-    var mac = uAdj().concat(right.map(function (a) { return { alg: a, note: '右放：' + a }; }), left.map(function (a) { return { alg: a, note: '左放：' + a }; }));
-    var midEdges = CUB3.filter(function (q) { return q.st.length === 2 && q.p[1] === 0; }).map(function (q) { return q.st; });
-    var midCount = function (s) { var c = centersOf(s); return midEdges.filter(function (l) { return l.every(function (i) { return s[i] === c[E3.stickers[i].face]; }); }).length; };
-    for (var guard = 0; guard < 8 && midCount(R.st) < 4; guard++) {
-      var before = midCount(R.st);
-      macrosFR(R, need(bfsMacros(R.st, mac, function (s) { return homeAll(s, D_LAYER) && midCount(s) > before; }, 4), 'mid'), [{ alg: "U R U' R' U' F' U F", note: "右放：U R U' R' U' F' U F" }, { alg: "U' L' U L U F U' F'", note: "左放：U' L' U L U F U' F'" }]);
-    }
+    R.stage('第二層邊塊', '在頂層找沒有黃色的邊塊，轉 U 讓它和同色的中心對齊（倒 T 字），轉整顆方塊把那一面轉到前面，再依上方顏色右放或左放；頂層都是黃色邊塊時，先把放錯的那格換出來。');
+    secondLayer(R);
 
     if (hooks && hooks.oll) hooks.oll(R);
     R.stage('黃色十字', '用「F R U R\' U\' F\'」做出黃色十字：點 → L 形 → 一字 → 十字。');
@@ -4960,7 +5016,7 @@ var Methods = (function () {
           for (var j = out.length - 1; j >= 0; j--) {
             var y = out[j], iy = info(y.m);
             if (iy.rot || iy.axis !== ix.axis) break;
-            if (!cross && y.si !== x.si) break;
+            if (!cross && (y.si !== x.si || y.note !== x.note)) break; // 教學練習：不同動作（轉 U 對位置、公式）不合併，才看得出課程寫的公式
             if (iy.key === ix.key) {
               var q = (iy.q + ix.q) % 4; changed = true; mark(y, x);
               if (q === 0) out.splice(j, 1);
@@ -5047,7 +5103,9 @@ if (typeof module !== 'undefined') module.exports = Methods;
   function solvedStr() { return E().solved().join(''); }
 
   // ---------- 畫面切換 ----------
+  var solveFrom = { id: 'home', y: 0 };
   function show(id) {
+    if (id === 'solve') { var was = document.querySelector('.screen.active'); if (was && was.id !== 'solve' && !(was.id === 'notation' && notFrom === 'solve')) solveFrom = { id: was.id, y: window.scrollY }; }
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('active', s.id === id); });
     window.scrollTo(0, 0);
     if (id !== 'scan') stopCamera();
@@ -5553,7 +5611,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     startLesson(start, [{ name: '公式示範：' + f[0], tip: '什麼時候用：' + f[2] + '　做完會怎樣：' + f[3], moves: E().tokens(f[1]).map(function (m) { return { m: m, note: f[0] + '：' + f[1] }; }) }]);
     lesson.formula = true; lesson.backTo = 'formulas';
     $('methodTag').textContent = '公式示範 · ' + f[0] + ' · 共 ' + lesson.steps.length + ' 步';
-    $('btnFmBack').hidden = false; $('btnEditAgain').hidden = true;
+    $('btnEditAgain').hidden = true;
   }
 
   // ---------- 公式表：背熟進度＋小測驗 ----------
@@ -5705,7 +5763,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     $('btnNotPractice').onclick = function () {
       var alg = "R R' L L' U U' D D' F F' B B'";
       startLesson(solvedStr(), [{ name: '記號練習', tip: '每個面先順時針、再逆時針轉回來。看說明和小圖，實際轉一次。', moves: E().tokens(alg).map(function (m) { return { m: m, note: '記號練習' }; }) }]);
-      lesson.backTo = 'notation'; $('btnFmBack').textContent = '← 記號說明'; $('btnFmBack').hidden = false; $('btnEditAgain').hidden = true;
+      lesson.backTo = 'notation'; $('btnEditAgain').hidden = true;
       $('methodTag').textContent = '記號練習 · 共 ' + lesson.steps.length + ' 步';
     };
   }
@@ -6219,7 +6277,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   // ---------- 新手教學 ----------
   var courseDone = (function () { try { return JSON.parse(localStorage.getItem('cube_course') || '{}') || {}; } catch (e) { return {}; } })();
   function markDone(id) { courseDone[id] = 1; try { localStorage.setItem('cube_course', JSON.stringify(courseDone)); } catch (e) { } }
-  var lpIdx = 0;
+  var lpIdx = 0, lpFrom = { id: 'course', y: 0 };
   var trackSel = (function () { try { return JSON.parse(localStorage.getItem('cube_track') || '{}') || {}; } catch (e) { return {}; } })();
   function trackDef() {
     var ts = COURSE.tracks[N], id = trackSel[N];
@@ -6329,6 +6387,8 @@ if (typeof module !== 'undefined') module.exports = Methods;
   function openLessonPage(i) {
     var list = courseList(); lpIdx = Math.max(0, Math.min(list.length - 1, i));
     var l = list[lpIdx];
+    var cur = document.querySelector('.screen.active');
+    if (cur && cur.id !== 'lessonPage' && cur.id !== 'solve') lpFrom = { id: cur.id, y: window.scrollY };
     show('lessonPage');
     crumbs($('lpCrumbs'), lessonCrumbs(lpIdx, l.title));
     $('lpStep').textContent = N + '×' + N + ' · ' + trackDef().name + ' · 第 ' + (lpIdx + 1) + ' / ' + list.length + ' 課';
@@ -6357,7 +6417,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   }
   function practiceLesson(i) {
     var l = courseList()[i], pr = l.practice, ctx = { idx: i, id: l.id, title: l.title }, trn = trackDef().name;
-    var go = function (start, stages) { startLesson(start, stages); lesson.course = ctx; lesson.backTo = 'lessonPage'; $('btnFmBack').textContent = '← 這一課'; $('btnFmBack').hidden = false; crumbs($('solveCrumbs'), lessonCrumbs(i, l.title).concat([['3D 練習']])); $('methodTag').textContent = '教學 · ' + trn + ' · ' + l.title + ' · 共 ' + lesson.steps.length + ' 步'; renderLesson(); };
+    var go = function (start, stages) { startLesson(start, stages); lesson.course = ctx; lesson.backTo = 'lessonPage'; $('btnEditAgain').hidden = true; crumbs($('solveCrumbs'), lessonCrumbs(i, l.title).concat([['3D 練習']])); $('methodTag').textContent = '教學 · ' + trn + ' · ' + l.title + ' · 共 ' + lesson.steps.length + ' 步'; renderLesson(); };
     if (pr.type === 'seq') {
       return go(solvedStr(), [{ name: pr.name, tip: pr.tip, moves: E().tokens(pr.alg).map(function (m) { return { m: m, note: '記號練習：看說明和箭頭，實際轉一次' }; }) }]);
     }
@@ -6404,7 +6464,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   }
   function startLesson(str, stages, goal) {
     lesson.goal = goal || null; lesson.course = null; lesson.formula = false; lesson.backTo = null;
-    $('btnFmBack').hidden = true; $('btnFmBack').textContent = '← 公式表'; $('solveCrumbs').hidden = true; $('btnEditAgain').hidden = false;
+    $('solveCrumbs').hidden = true; $('btnEditAgain').hidden = false;
     lesson.start = str; lesson.stages = stages; lesson.steps = []; lesson.pos = 0; lesson.auto = false;
     stages.forEach(function (g, si) { g.moves.forEach(function (x) { lesson.steps.push({ m: x.m, note: x.note, stage: si }); }); });
     show('solve');
@@ -6676,7 +6736,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     var host = host3D || $('stage'), w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h); camera.aspect = w / h;
-    var base = 11.5 * (three ? three.N / 3 : 1);
+    var base = 13.8 * (three ? three.N / 3 : 1);
     camera.position.set(0, 0, w < h ? base * Math.max(1, h / w * 0.75) : base);
     camera.updateProjectionMatrix();
   }
@@ -6707,7 +6767,25 @@ if (typeof module !== 'undefined') module.exports = Methods;
       done && done();
     })(t0);
   }
-  function resetView() { rootRot = { x: 0.5, y: -0.62 }; if (three) three.root.rotation.set(rootRot.x, rootRot.y, 0); }
+  var VIEWS = { U: 1, D: 1, L: 1, R: 1 }, viewAnim = 0;
+  function goView(k) {
+    if (!VIEWS[k] || !three) return;
+    // 相對旋轉：從目前看的角度出發，右/左/後轉到旁邊那面，上/下往上或往下翻一階，前＝把目前正面擺正
+    // 依按下的箭頭，從目前角度往那個方向轉 90 度
+    var Q = Math.PI / 2, fx = rootRot.x, fy = rootRot.y, tx = fx, ty = fy;
+    if (k === 'R') ty = fy + Q; else if (k === 'L') ty = fy - Q;
+    else if (k === 'U') tx = fx - Q; else if (k === 'D') tx = fx + Q;
+    var v = [tx, ty];
+    var t0 = performance.now(), id = ++viewAnim;
+    (function step(now) {
+      if (id !== viewAnim) return;
+      var t = Math.min(1, (now - t0) / 280), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      rootRot = { x: fx + (v[0] - fx) * e, y: fy + (ty - fy) * e };
+      if (three) three.root.rotation.set(rootRot.x, rootRot.y, 0);
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function resetView() { viewAnim++; rootRot = { x: 0.5, y: -0.62 }; if (three) three.root.rotation.set(rootRot.x, rootRot.y, 0); }
 
   // ---------- 沒有魔術方塊也能玩：在 3D 方塊上自己轉 ----------
   var play = { start: null, startName: '', base: [], hist: [], queue: [], busy: false, layer: 1, t0: 0, timer: null, done: false, fromSolved: false };
@@ -6814,7 +6892,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   $('btnCourse').onclick = openCourse;
   $('btnFmCourse').onclick = function () { openCourse(); };
   $('btnQzBack').onclick = function () { show('formulas'); renderFormulas(); };
-  $('btnFmBack').onclick = function () { lesson.auto = false; var to = lesson.backTo || 'formulas'; if (to === 'lessonPage' && lesson.course) openLessonPage(lesson.course.idx); else show(to); if (to === 'notation') renderNotation(); window.scrollTo(0, 0); };
+  $('btnFmBack').onclick = function () { lesson.auto = false; var f = solveFrom || { id: 'home', y: 0 }, to = f.id, y = f.y || 0; if (!$(to)) { to = 'home'; y = 0; } if (to === 'lessonPage' && lesson.course) openLessonPage(lesson.course.idx); else { show(to); if (to === 'course') renderCourse(); if (to === 'formulas') renderFormulas(); if (to === 'notation') renderNotation(); if (to === 'guide') renderGuide(); if (to === 'pattern') renderPatterns(); } window.scrollTo(0, y); requestAnimationFrame(function () { window.scrollTo(0, y); }); };
   $('btnNotation').onclick = openNotation;
   $('btnNotSolve').onclick = function () { lesson.auto = false; openNotation(); };
   $('btnLpNotation').onclick = openNotation;
@@ -6822,7 +6900,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   $('btnCourseGuide').onclick = function () { openGuide('course'); };
   $('btnGuide2').onclick = function () { openGuide('edit'); };
   $('btnGuideBack').onclick = function () { show(guideFrom); if (guideFrom === 'edit') renderMethods(); if (guideFrom === 'course') renderCourse(); };
-  $('btnLessonBack').onclick = function () { show('course'); renderCourse(); };
+  $('btnLessonBack').onclick = function () { var f = lpFrom || { id: 'course', y: 0 }; show(f.id); if (f.id === 'course') renderCourse(); if (f.id === 'formulas') renderFormulas(); if (f.id === 'notation') renderNotation(); if (f.id === 'guide') renderGuide(); var y = f.y; window.scrollTo(0, y); requestAnimationFrame(function () { window.scrollTo(0, y); }); };
   $('btnLpPractice').onclick = function () { practiceLesson(lpIdx); };
   $('btnLpDone').onclick = function () { var cl = courseList(); markDone(cl[lpIdx].id); if (lpIdx + 1 < cl.length) openLessonPage(lpIdx + 1); else { show('course'); renderCourse(); } };
   $('btnCourseAgain').onclick = function () { if (lesson.course) { openLessonPage(lesson.course.idx); practiceLesson(lesson.course.idx); } };
@@ -6863,6 +6941,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   $('btnPlaySolve').onclick = playSolve;
   $('btnPlaySave').onclick = playSave;
   $('btnPlayView').onclick = resetView;
+  document.querySelectorAll('#playViews [data-pv], #stageViews [data-pv]').forEach(function (b) { b.onclick = function () { goView(b.dataset.pv); }; });
   $('btnPlayNot').onclick = function () { openNotation(); notFrom = 'play'; };
   $('btnCapture').onclick = capture;
   $('photoInput').onchange = onPhoto;
