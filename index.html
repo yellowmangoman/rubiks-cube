@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>魔術方塊解題教練</title>
-<meta name="claude:search" content="手機用的魔術方塊解題工具，支援 2×2、3×3、4×4 與 5×5：拍下六個面，自動辨識顏色並可手動修正，可選新手層先法、CFOP 或電腦最少步數，4×4 用降階法。3D 方塊動畫一步一步示範每個轉動，附方向箭頭與中文說明，實體方塊跟著轉即可復原。也有隨機打亂練習模式。Rubik's cube solver, 3x3 cube tutor.">
+<meta name="claude:search" content="手機用的魔術方塊解題工具，支援 2×2、3×3、4×4 與 5×5：拍下六個面，自動辨識顏色並可手動修正，可選新手層先法、CFOP 或電腦最少步數，4×4 用降階法。3D 方塊動畫一步一步示範每個轉動，附方向箭頭與中文說明，實體方塊跟著轉即可復原。也有隨機花樣解題，以及不用實體方塊、直接在 3D 方塊上自己轉的模式。Rubik's cube solver, 3x3 cube tutor.">
 <style>
 .screen{color-scheme:light}
 :root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--ink:#1b1f27;--mut:#5b6472;--line:#e3e6eb;--acc:#2b6ef2;--accInk:#fff;--good:#1f9e4a;--bad:#d8262e;--r:16px}
@@ -184,6 +184,17 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
 /* 教學 */
 #stage{width:100%;height:min(44vh,400px);position:sticky!important;top:6px;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 10px -6px rgba(20,30,50,.18);touch-action:none;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#fff,#e8ebf0);position:relative}
 #stage{overflow:hidden;isolation:isolate}
+#playStage{width:100%;height:min(46vh,420px);position:sticky;top:6px;z-index:2;box-shadow:0 -6px 0 var(--bg),0 6px 10px -6px rgba(20,30,50,.18);touch-action:none;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#fff,#e8ebf0);overflow:hidden;isolation:isolate;margin-bottom:10px}
+.pstart{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.pstart button{padding:10px 4px;font-size:14px}
+.pstat{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin:0 2px 8px}.pstat b{color:var(--ink,#1c2230);font-size:16px}
+.pdone{background:#e8f7ee;border:1px solid #9bd8b2;color:#17663a;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-weight:700;text-align:center}
+.ppad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}.ppad button{padding:12px 0;font-size:17px;font-weight:700;font-family:ui-monospace,Menlo,monospace}
+.ppad.rot button{font-size:15px;padding:9px 0;background:#eef1f6}
+.plabel{font-size:12px;color:var(--mut);margin:4px 2px}
+.player .seg{margin-bottom:8px}.player .seg button{font-size:14px;padding:8px 4px}
+.phist{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mut);word-break:break-all;min-height:18px;margin:6px 2px}
+.ptools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.ptools button{padding:10px 4px;font-size:14px}
+.plist{display:grid;gap:6px;max-height:300px;overflow:auto;margin-bottom:10px}.plist button{text-align:left;padding:10px 12px;font-size:14px}.plist small{display:block;color:var(--mut);font-size:12px}
 #stage canvas{display:block;border-radius:var(--r);width:100%!important;height:100%!important}
 .hold{position:absolute;left:10px;top:10px;font-size:12px;background:rgba(255,255,255,.9);border-radius:8px;padding:4px 8px;color:var(--mut);pointer-events:none}
 .viewBtn{position:absolute;right:10px;top:10px;padding:6px 10px;font-size:12px;background:rgba(255,255,255,.9)}
@@ -256,7 +267,8 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
     <button class="big" id="btnCourse"><span class="ic">📚</span><span>教學課程<small>新手法、CFOP、Roux、ZZ…依流派一步一步學</small></span></button>
     <button class="big" id="btnManual"><span class="ic">🎨</span><span>手動輸入顏色<small>在展開圖上點選顏色</small></span></button>
     <button class="big" id="btnPatterns"><span class="ic">✨</span><span>轉出花樣<small>棋盤、方塊中的方塊、超級翻轉…</small></span></button>
-    <button class="big" id="btnRandom"><span class="ic">🎲</span><span>隨機打亂練習<small>沒有方塊也能先試玩</small></span></button>
+    <button class="big" id="btnRandom"><span class="ic">🎲</span><span>隨機花樣解題<small>隨機打亂一顆，選解法跟著 3D 復原</small></span></button>
+    <button class="big" id="btnPlay"><span class="ic">🕹️</span><span>沒有魔術方塊也能玩<small>在 3D 方塊上自己轉：隨機打亂、花樣或從六面完整開始</small></span></button>
     <button class="big" id="btnScan"><span class="ic">📷</span><span>拍照掃描六面<small>用手機相機依序拍六個面</small></span></button>
   </div>
   <div class="card">
@@ -324,6 +336,30 @@ textarea:focus,#cName:focus{outline:2px solid var(--acc);outline-offset:1px}
 </section>
 
 <!-- 隨意拍 -->
+<!-- 沒有魔術方塊也能玩 -->
+<section class="screen" id="play">
+  <div class="top"><button class="link" data-home>← 首頁</button><span class="toprt"><button class="link" id="btnPlayNot">🔤 記號</button></span></div>
+  <h2>沒有魔術方塊也能玩</h2>
+  <div class="seg" role="group" aria-label="方塊尺寸"><button data-size="2">2×2</button><button data-size="3">3×3</button><button data-size="4">4×4</button><button data-size="5">5×5</button></div>
+  <div class="pstart">
+    <button id="btnPlayScr">🎲 隨機打亂</button><button id="btnPlayPat">✨ 選花樣</button><button id="btnPlaySolved">⬜ 六面完整</button>
+  </div>
+  <div class="plist" id="playPatList" hidden></div>
+  <div id="playStage"><button class="viewBtn" id="btnPlayView">回到正面視角</button></div>
+  <div class="pdone" id="playDone" hidden></div>
+  <div class="pstat"><span id="playFrom"></span><span><b id="playCount">0</b> 步 · <b id="playTime">0:00</b></span></div>
+  <div class="card player">
+    <div class="seg" id="playLayer" role="group" aria-label="轉哪一層"></div>
+    <div class="ppad" id="playPad"></div>
+    <div class="plabel">轉整顆方塊（換個角度拿）</div>
+    <div class="ppad rot" id="playRot"></div>
+    <div class="phist" id="playHist"></div>
+    <div class="ptools"><button id="btnPlayUndo">↶ 上一步</button><button id="btnPlayRestart">⟲ 回到開始</button><button id="btnPlaySolve">🧩 教我解</button></div>
+    <div id="playSave" hidden style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:4px"><input id="playSaveName" maxlength="20" placeholder="花樣名稱（例如：我的花樣）" style="padding:10px;border-radius:10px;border:1px solid #cfd5df;font-size:15px"><button id="btnPlaySave">存成自訂花樣</button></div>
+    <div style="font-size:13px;color:var(--mut);margin-top:8px">按按鈕轉動：字母是轉哪一面（R 右、L 左、U 上、D 下、F 前、B 後），不加符號＝從那一面看順時針，' ＝逆時針。拖曳方塊可以換角度看，不會轉動方塊。</div>
+  </div>
+</section>
+
 <section class="screen" id="free">
   <div class="top"><button class="link" data-home>← 首頁</button></div>
   <h2 id="freeTitle">隨意拍六面</h2>
@@ -5015,7 +5051,9 @@ if (typeof module !== 'undefined') module.exports = Methods;
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('active', s.id === id); });
     window.scrollTo(0, 0);
     if (id !== 'scan') stopCamera();
-    if (id === 'solve') resize3D();
+    if (id === 'solve') use3DHost('stage');
+    if (id === 'play') use3DHost('playStage');
+    if (id !== 'play' && typeof playTimerStop === 'function') playTimerStop();
   }
 
   // ---------- 尺寸 ----------
@@ -5093,7 +5131,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     for (var i = 0; i < N * N; i++) g.appendChild(document.createElement('i'));
   }
   function startScan() {
-    scanStep = 0; samples = {}; scanImgs = {}; gridOk = false; scanNote(''); pendingImage = null; $('sizeRow').hidden = true; $('cam').classList.remove('adj'); $('camWrap').hidden = true;
+    scanStep = 0; samples = {}; scanImgs = {}; gridOk = false; scanNote(''); pendingImage = null; $('sizeRow').hidden = !stream; $('cam').classList.toggle('adj', !!stream); $('camWrap').hidden = true;
     buildGrid(); applyGrid();
     show('scan'); renderScanGuide(); startCamera();
   }
@@ -5102,7 +5140,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     $('photoPreview').hidden = true;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return cameraFailed();
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false })
-      .then(function (s) { $('camWrap').hidden = false; $('grid').style.visibility = ''; stream = s; v.srcObject = s; v.hidden = false; $('camMsg').hidden = true; $('btnCapture').disabled = false; v.play(); })
+      .then(function (s) { $('camWrap').hidden = false; $('grid').style.visibility = ''; stream = s; if (!pendingImage) { $('sizeRow').hidden = false; $('cam').classList.add('adj'); } v.srcObject = s; v.hidden = false; $('camMsg').hidden = true; $('btnCapture').disabled = false; v.play(); })
       .catch(cameraFailed);
   }
   function cameraFailed() {
@@ -5125,14 +5163,16 @@ if (typeof module !== 'undefined') module.exports = Methods;
     }
     $('scanHow').textContent = s.how;
     $('scanH').textContent = '拍照掃描六面（' + N + '×' + N + '）';
-    var box = $('scanThumbs'); box.innerHTML = '';
+    var box = $('scanThumbs'); box.innerHTML = ''; box.classList.add('fnet');
+    var SSLOT = [['前', 2, 1], ['右', 2, 2], ['後', 2, 3], ['左', 2, 4], ['上', 1, 4], ['下', 3, 4]];
     SCAN().forEach(function (it, i) {
       var smp = samples[it.face], d = document.createElement('div');
+      d.style.gridRow = SSLOT[i][1]; d.style.gridColumn = SSLOT[i][2];
       if (smp) {
         d.className = 'sthumb' + (i === scanStep && pendingImage ? ' cur' : '');
         d.style.gridTemplateColumns = d.style.gridTemplateRows = 'repeat(' + N + ',1fr)';
         for (var k = 0; k < N * N; k++) { var c = document.createElement('i'); c.style.background = rgbCss(smp[k]); d.appendChild(c); }
-        var n = document.createElement('span'); n.className = 'tn'; n.textContent = i + 1; d.appendChild(n);
+        var n = document.createElement('span'); n.className = 'tn'; n.textContent = (i + 1) + ' ' + SSLOT[i][0]; d.appendChild(n);
         var x = document.createElement('button'); x.className = 'tx'; x.textContent = '✕'; x.setAttribute('aria-label', '重拍第 ' + (i + 1) + ' 面');
         x.onclick = function (ev) { ev.stopPropagation(); delete samples[it.face]; delete scanImgs[it.face]; cancelAdjust(); scanStep = i; renderScanGuide(); scanNote('第 ' + (i + 1) + ' 面已移除，重拍這一面。'); };
         d.appendChild(x);
@@ -5152,7 +5192,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     if (clr.hidden) { clr.classList.remove('warn'); clr.textContent = '🗑️ 清除全部'; }
   }
   function cancelAdjust() {
-    pendingImage = null; $('photoPreview').hidden = true; $('sizeRow').hidden = true; $('cam').classList.remove('adj');
+    pendingImage = null; $('photoPreview').hidden = true; $('sizeRow').hidden = !stream; $('cam').classList.toggle('adj', !!stream);
     if (!stream) $('camWrap').hidden = true;
   }
   var scanClrTimer = null;
@@ -5199,7 +5239,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     else if (stream && v.videoWidth) samples[SCAN()[scanStep].face] = sampleSource(v, v.videoWidth, v.videoHeight);
     else return;
     flash();
-    pendingImage = null; $('photoPreview').hidden = true; $('sizeRow').hidden = true; $('cam').classList.remove('adj');
+    pendingImage = null; $('photoPreview').hidden = true; $('sizeRow').hidden = !stream; $('cam').classList.toggle('adj', !!stream);
     if (stream) v.hidden = false; else cameraFailed();
     try { $('scanThumbs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
     var next = SCAN().findIndex(function (s) { return !samples[s.face]; });
@@ -6510,17 +6550,9 @@ if (typeof module !== 'undefined') module.exports = Methods;
   }
 
   // ---------- Three.js 方塊 ----------
-  var three = null, renderer = null, scene = null, camera = null, rootRot = { x: 0.5, y: -0.62 };
-  function initRenderer() {
-    if (renderer || !window.THREE) return !!renderer;
-    var T = window.THREE, host = $('stage');
-    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    host.appendChild(renderer.domElement);
-    scene = new T.Scene();
-    camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
-    scene.add(new T.AmbientLight(0xffffff, 0.75));
-    var dl = new T.DirectionalLight(0xffffff, 0.45); dl.position.set(3, 6, 8); scene.add(dl);
+  var three = null, renderer = null, scene = null, camera = null, rootRot = { x: 0.5, y: -0.62 }, host3D = null;
+  function bindDrag(host) {
+    if (host.dataset.drag) return; host.dataset.drag = '1';
     var drag = null;
     host.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, rx: rootRot.x, ry: rootRot.y }; host.setPointerCapture(e.pointerId); });
     host.addEventListener('pointermove', function (e) {
@@ -6531,8 +6563,27 @@ if (typeof module !== 'undefined') module.exports = Methods;
     });
     var end = function () { drag = null; };
     host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (host === host3D) resize3D(); }).observe(host);
+  }
+  // 把 3D 畫面放到指定的容器（同一個 renderer 共用）
+  function use3DHost(id) {
+    var host = $(id); host3D = host;
+    if (!renderer) return;
+    if (renderer.domElement.parentNode !== host) host.insertBefore(renderer.domElement, host.firstChild);
+    bindDrag(host); resize3D();
+  }
+  function initRenderer() {
+    if (renderer || !window.THREE) return !!renderer;
+    var T = window.THREE, host = host3D || $('stage');
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    host.insertBefore(renderer.domElement, host.firstChild); host3D = host;
+    scene = new T.Scene();
+    camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
+    scene.add(new T.AmbientLight(0xffffff, 0.75));
+    var dl = new T.DirectionalLight(0xffffff, 0.45); dl.position.set(3, 6, 8); scene.add(dl);
+    bindDrag(host);
     window.addEventListener('resize', resize3D);
-    if (window.ResizeObserver) new ResizeObserver(function () { resize3D(); }).observe(host);
     (function loop() { requestAnimationFrame(loop); renderer.render(scene, camera); })();
     return true;
   }
@@ -6566,7 +6617,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   }
   function resize3D() {
     if (!renderer) return;
-    var host = $('stage'), w = host.clientWidth, h = host.clientHeight;
+    var host = host3D || $('stage'), w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h); camera.aspect = w / h;
     var base = 11.5 * (three ? three.N / 3 : 1);
@@ -6579,7 +6630,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     if (!three) return;
     three.state = st.slice(); paintCube();
   }
-  function animateMove(m, done) {
+  function animateMove(m, done, quick) {
     if (!three) { done && done(); return; }
     var p = E().parse(m);
     lesson.busy = true;
@@ -6587,7 +6638,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
     var pivot = three.pivot; pivot.rotation.set(0, 0, 0);
     layer.forEach(function (q) { pivot.attach(q); });
     var target = p.dir * p.amt * Math.PI / 2;
-    var dur = (p.amt === 2 ? 620 : 420) * (p.rotation ? 1.3 : 1) / speed(), t0 = performance.now();
+    var dur = (p.amt === 2 ? 620 : 420) * (p.rotation ? 1.3 : 1) / speed() * (quick ? 0.6 : 1), t0 = performance.now();
     var axis = ['x', 'y', 'z'][p.axis];
     (function step(now) {
       var t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -6602,8 +6653,105 @@ if (typeof module !== 'undefined') module.exports = Methods;
   }
   function resetView() { rootRot = { x: 0.5, y: -0.62 }; if (three) three.root.rotation.set(rootRot.x, rootRot.y, 0); }
 
+  // ---------- 沒有魔術方塊也能玩：在 3D 方塊上自己轉 ----------
+  var play = { start: null, startName: '', base: [], hist: [], queue: [], busy: false, layer: 1, t0: 0, timer: null, done: false, fromSolved: false };
+  function playTimerStop() { if (play.timer) { clearInterval(play.timer); play.timer = null; } }
+  function playClock() { var s = play.t0 ? Math.floor((Date.now() - play.t0) / 1000) : 0; $('playTime').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function cubeSolvedAny(st) {
+    var S = N * N;
+    for (var f = 0; f < 6; f++) for (var k = 1; k < S; k++) if (st[f * S + k] !== st[f * S]) return false;
+    return true;
+  }
+  function openPlay() { show('play'); if (!play.start || play.N !== N) playSetup('scramble'); else renderPlay(); }
+  function playSetup(kind, pat) {
+    var e = E(), alg = [];
+    if (kind === 'scramble') { var r = randomScramble(); alg = r.scramble; play.startName = '隨機打亂'; }
+    else if (kind === 'pattern') { alg = e.tokens(pat[2]); play.startName = '花樣：' + pat[1]; }
+    else { play.startName = '六面完整'; }
+    play.N = N; play.start = e.apply(e.solved(), alg); play.base = alg.filter(function (m) { return /^[xyz]/.test(m); });
+    play.fromSolved = kind === 'solved';
+    play.hist = []; play.queue = []; play.done = false; play.t0 = 0; playTimerStop();
+    $('playPatList').hidden = true;
+    if (!three || three.N !== N) buildCube();
+    resetView(); setCubeState(play.start); renderPlay();
+  }
+  function playLayers() { return N === 2 ? [] : N === 3 ? [[1, '外層'], [2, '中間層']] : N === 4 ? [[1, '外層'], [2, '第 2 層']] : [[1, '外層'], [2, '第 2 層'], [3, '正中間']]; }
+  function playTok(f, prime) { return (play.layer > 1 ? play.layer : '') + f + (prime ? "'" : ''); }
+  function renderPlay() {
+    var ls = playLayers(); if (!ls.some(function (x) { return x[0] === play.layer; })) play.layer = 1;
+    $('playLayer').hidden = !ls.length;
+    $('playLayer').innerHTML = ls.map(function (x) { return '<button data-pl="' + x[0] + '" class="' + (x[0] === play.layer ? 'sel' : '') + '">' + x[1] + '</button>'; }).join('');
+    $('playLayer').querySelectorAll('[data-pl]').forEach(function (b) { b.onclick = function () { play.layer = +b.dataset.pl; renderPlay(); }; });
+    var faces = ['U', 'R', 'F', 'D', 'L', 'B'], mid = N === 3 && play.layer === 2, faceSet = mid || (N === 5 && play.layer === 3) ? ['U', 'R', 'F'] : faces;
+    $('playPad').innerHTML = faceSet.map(function (f) { return [0, 1].map(function (pr) { var t = playTok(f, pr); return '<button data-pm="' + t + '">' + t + '</button>'; }).join(''); }).join('');
+    $('playRot').innerHTML = ['x', 'y', 'z'].map(function (r) { return '<button data-pm="' + r + '">' + r + '</button><button data-pm="' + r + "'\">" + r + "'</button>"; }).join('');
+    document.querySelectorAll('#playPad [data-pm], #playRot [data-pm]').forEach(function (b) { b.onclick = function () { playMove(b.dataset.pm); }; });
+    var faceMoves = play.hist.filter(function (m) { return !/^[xyz]/.test(m); }).length;
+    $('playCount').textContent = faceMoves; playClock();
+    $('playFrom').textContent = '開始：' + play.startName;
+    $('playHist').textContent = play.hist.length ? play.hist.join(' ') : '還沒轉。按下面的按鈕開始轉。';
+    $('btnPlayUndo').disabled = !play.hist.length;
+    $('btnPlayRestart').disabled = !play.hist.length;
+    $('playSave').hidden = !(play.fromSolved && faceMoves > 0);
+    var solved = three && cubeSolvedAny(three.state);
+    $('playDone').hidden = !play.done;
+    $('btnPlaySolve').disabled = !!solved;
+  }
+  function playMove(m) {
+    play.queue.push(m);
+    if (!play.busy) playNext();
+  }
+  function playNext() {
+    var m = play.queue.shift();
+    if (!m) { play.busy = false; return; }
+    play.busy = true;
+    var undo = m === '__undo__';
+    if (undo) { if (!play.hist.length) return playNext(); m = Engine.invert(play.hist.pop()); }
+    else {
+      play.hist.push(m);
+      if (!play.t0 && !/^[xyz]/.test(m)) { play.t0 = Date.now(); playTimerStop(); play.timer = setInterval(playClock, 1000); }
+    }
+    renderPlay();
+    animateMove(m, function () {
+      var faceMoves = play.hist.filter(function (x) { return !/^[xyz]/.test(x); }).length;
+      if (!play.fromSolved && !play.done && faceMoves > 0 && cubeSolvedAny(three.state)) {
+        play.done = true; playTimerStop(); playClock();
+        $('playDone').textContent = '🎉 復原了！共 ' + faceMoves + ' 步，用時 ' + $('playTime').textContent;
+      }
+      renderPlay(); playNext();
+    }, true);
+  }
+  function playRestart() { play.queue = []; play.hist = []; play.done = false; play.t0 = 0; playTimerStop(); setCubeState(play.start); renderPlay(); }
+  function playPatterns() {
+    var list = $('playPatList'), pats = allPatterns();
+    if (!list.hidden) { list.hidden = true; return; }
+    list.innerHTML = '<button data-pi="-1"><b>🎲 隨機選一個花樣</b><small>從 ' + pats.length + ' 個花樣裡隨便挑</small></button>' +
+      pats.map(function (p, i) { return '<button data-pi="' + i + '"><b>' + escapeHtml(p[1]) + (p[4] ? '（自訂）' : '') + '</b><small>' + escapeHtml(p[3] || '') + '</small></button>'; }).join('');
+    list.hidden = false;
+    list.querySelectorAll('[data-pi]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.pi; playSetup('pattern', pats[i < 0 ? Math.floor(Math.random() * pats.length) : i]); }; });
+  }
+  function playSolve() {
+    // 整顆轉過的話先轉回原來的方向，解法才會用標準的拿法
+    var rots = play.base.concat(play.hist.filter(function (m) { return /^[xyz]/.test(m); }));
+    var st = rots.length ? E().apply(three.state, Engine.invert(rots.join(' '))) : three.state.slice();
+    var fr = findRot(st); if (fr) st = E().apply(st, fr); // 轉過中間層時中心會換位，奇數方塊再轉回白上綠前
+    pendingPattern = null;
+    openEditor(st.join(''), 'manual');
+    $('editTitle').textContent = '解題：自己轉的方塊' + (N > 3 ? '（' + N + '×' + N + '）' : '');
+    $('editHint').textContent = '這是你在 3D 方塊上轉出來的樣子。選一種解法，按「開始解題」跟著一步一步復原。';
+  }
+  function playSave() {
+    var alg = play.base.concat(play.hist).join(' ');
+    var name = $('playSaveName').value.trim().slice(0, 20) || ('自訂花樣 ' + ((customs[N] || []).length + 1));
+    customs[N] = (customs[N] || []).concat([['c' + Date.now().toString(36), name, alg, '在「沒有魔術方塊也能玩」轉出來的（' + play.hist.length + ' 步）', true]]);
+    saveCustoms(customs);
+    $('playSaveName').value = '';
+    $('playSave').hidden = true;
+    $('playDone').hidden = false; $('playDone').textContent = '✅ 已存成自訂花樣「' + name + '」，在「轉出花樣」和這裡的「選花樣」都找得到。';
+  }
+
   // ---------- 綁定事件 ----------
-  document.querySelectorAll('[data-size]').forEach(function (b) { b.onclick = function () { setSize(+b.dataset.size); if ($('course').classList.contains('active')) renderCourse(); if ($('guide').classList.contains('active')) renderGuide(); if ($('formulas').classList.contains('active')) renderFormulas(); if ($('notation').classList.contains('active')) renderNotation(); if ($('free').classList.contains('active')) renderFree(); if ($('pattern').classList.contains('active')) renderPatterns(); if ($('scan').classList.contains('active')) startScan(); if ($('custom').classList.contains('active')) openCustom(); }; });
+  document.querySelectorAll('[data-size]').forEach(function (b) { b.onclick = function () { setSize(+b.dataset.size); if ($('course').classList.contains('active')) renderCourse(); if ($('guide').classList.contains('active')) renderGuide(); if ($('formulas').classList.contains('active')) renderFormulas(); if ($('notation').classList.contains('active')) renderNotation(); if ($('free').classList.contains('active')) renderFree(); if ($('pattern').classList.contains('active')) renderPatterns(); if ($('scan').classList.contains('active')) startScan(); if ($('custom').classList.contains('active')) openCustom(); if ($('play').classList.contains('active')) playSetup(play.fromSolved ? 'solved' : 'scramble'); }; });
   $('btnScan').onclick = function () { pendingPattern = null; freeHold = null; startScan(); };
   $('btnManual').onclick = function () { pendingPattern = null; openEditor(solvedStr(), 'manual'); };
   $('btnPatterns').onclick = openPatterns;
@@ -6614,7 +6762,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   $('btnNotation').onclick = openNotation;
   $('btnNotSolve').onclick = function () { lesson.auto = false; openNotation(); };
   $('btnLpNotation').onclick = openNotation;
-  $('btnNotBack').onclick = function () { show(notFrom); if (notFrom === 'course') renderCourse(); if (notFrom === 'formulas') renderFormulas(); if (notFrom === 'guide') renderGuide(); };
+  $('btnNotBack').onclick = function () { show(notFrom); if (notFrom === 'course') renderCourse(); if (notFrom === 'formulas') renderFormulas(); if (notFrom === 'guide') renderGuide(); if (notFrom === 'play') { setCubeState(E().apply(play.start, play.hist)); renderPlay(); } };
   $('btnCourseGuide').onclick = function () { openGuide('course'); };
   $('btnGuide2').onclick = function () { openGuide('edit'); };
   $('btnGuideBack').onclick = function () { show(guideFrom); if (guideFrom === 'edit') renderMethods(); if (guideFrom === 'course') renderCourse(); };
@@ -6650,8 +6798,19 @@ if (typeof module !== 'undefined') module.exports = Methods;
     $('editTitle').textContent = '練習：隨機打亂' + (N > 3 ? '（' + N + '×' + N + '）' : '');
     $('editHint').textContent = '這是隨機打亂後的顏色。可以先照上方公式打亂實體方塊，再選解法、按「開始解題」跟著復原。';
   };
+  $('btnPlay').onclick = openPlay;
+  $('btnPlayScr').onclick = function () { playSetup('scramble'); };
+  $('btnPlayPat').onclick = playPatterns;
+  $('btnPlaySolved').onclick = function () { playSetup('solved'); };
+  $('btnPlayUndo').onclick = function () { playMove('__undo__'); };
+  $('btnPlayRestart').onclick = playRestart;
+  $('btnPlaySolve').onclick = playSolve;
+  $('btnPlaySave').onclick = playSave;
+  $('btnPlayView').onclick = resetView;
+  $('btnPlayNot').onclick = function () { openNotation(); notFrom = 'play'; };
   $('btnCapture').onclick = capture;
   $('photoInput').onchange = onPhoto;
+  $('photoInput').onclick = function (e) { if (stream && !pendingImage && $('video').videoWidth) { e.preventDefault(); capture(); } };
   $('btnRetryCam').onclick = startCamera;
   $('btnScanClear').onclick = clearScan;
   $('btnAdjCancel').onclick = function () { cancelAdjust(); var nx = SCAN().findIndex(function (x) { return !samples[x.face]; }); if (nx >= 0 && samples[SCAN()[scanStep].face]) scanStep = nx; renderScanGuide(); scanNote(''); };
@@ -6674,7 +6833,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   };
   (function () {
     var cam = $('cam'), dr = null;
-    cam.addEventListener('pointerdown', function (e) { if (!pendingImage) return; dr = { x: e.clientX, y: e.clientY, gx: grid.x, gy: grid.y }; cam.setPointerCapture(e.pointerId); });
+    cam.addEventListener('pointerdown', function (e) { if (!pendingImage && !stream) return; dr = { x: e.clientX, y: e.clientY, gx: grid.x, gy: grid.y }; cam.setPointerCapture(e.pointerId); });
     cam.addEventListener('pointermove', function (e) {
       if (!dr) return; var W = cam.clientWidth;
       grid.x = Math.max(0, Math.min(1 - grid.s, dr.gx + (e.clientX - dr.x) / W));
@@ -6684,7 +6843,7 @@ if (typeof module !== 'undefined') module.exports = Methods;
   })();
   document.querySelectorAll('[data-home]').forEach(function (b) { b.onclick = function () { lesson.auto = false; show('home'); }; });
   setSize(N);
-  window.__test = { practice: function (i) { openLessonPage(i); practiceLesson(i); }, setTrack: function (id) { setTrack(id); }, courseList: function () { return courseList().map(function (l) { return l.id; }); }, courseDone: function () { return courseDone; }, freeGrids: function (grids) { var sols = Resolver.resolve(grids, N, freeCheck); return sols.length ? sols[0].state.join('') : null; }, setCustom: function (s) { cState = s.split(''); renderCustom(); }, customs: function () { return customs; }, setEdit: function (s) { editState = s.split(''); renderNet(); checkEdit(); }, edit: function () { return editState.join(''); }, setSamples: function (s) { samples = s; }, classifyOdd: classifyOdd, classify4: classify4, lesson: lesson, three: function () { return three; }, N: function () { return N; }, quiz: function () { return quiz; }, fmKnown: function () { return fmKnown; }, fmAlsoWorks: fmAlsoWorks, fmIds: fmIds, fmMakeQ: fmMakeQ, openLessonPage: openLessonPage, openFormulas: function (m) { fmMethod = m; openFormulas(); } };
+  window.__test = { practice: function (i) { openLessonPage(i); practiceLesson(i); }, setTrack: function (id) { setTrack(id); }, courseList: function () { return courseList().map(function (l) { return l.id; }); }, courseDone: function () { return courseDone; }, freeGrids: function (grids) { var sols = Resolver.resolve(grids, N, freeCheck); return sols.length ? sols[0].state.join('') : null; }, setCustom: function (s) { cState = s.split(''); renderCustom(); }, customs: function () { return customs; }, setEdit: function (s) { editState = s.split(''); renderNet(); checkEdit(); }, edit: function () { return editState.join(''); }, setSamples: function (s) { samples = s; }, classifyOdd: classifyOdd, classify4: classify4, lesson: lesson, three: function () { return three; }, N: function () { return N; }, quiz: function () { return quiz; }, fmKnown: function () { return fmKnown; }, fmAlsoWorks: fmAlsoWorks, fmIds: fmIds, fmMakeQ: fmMakeQ, openLessonPage: openLessonPage, openFormulas: function (m) { fmMethod = m; openFormulas(); }, play: function () { return play; } };
 })();
 </script>
 </body>
